@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Couleurs de marque */
+  --color-choco-white: #FFFEFB;
+  --color-choco-dark: #2E1A10;
+  --color-choco-caramel: #8B5A2B;
+  --color-choco-beige: #EDE1D3;
+  --color-choco-wood: #C9A876;
+
+  /* Typographies */
+  --font-display: "Fraunces", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  /* Espacements labels */
+  --tracking-label: 0.18em;
+}
+
+body {
+  background-color: var(--color-choco-white);
+  color: var(--color-choco-dark);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tracking-label {
+  letter-spacing: var(--tracking-label);
+}
+
+/* Sceau monogramme "CA" - signature visuelle réutilisée */
+.seal {
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  opacity: 0.5;
+}
