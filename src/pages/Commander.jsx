@@ -3,7 +3,7 @@ import { products } from "../data/products";
 import { buildWhatsAppLink } from "../utils/whatsapp";
 
 const pointsRetrait = [
-  { id: "boutique-soeur", label: "Boutique de la sœur" },
+  { id: "boutique-soeur", label: "Agromood" },
 ];
 
 export default function Commander() {
@@ -95,16 +95,29 @@ function RetraitForm() {
           {products.map((p) => (
             <label
               key={p.id}
-              className="flex items-center justify-between border border-choco-beige px-5 py-4 cursor-pointer hover:border-choco-caramel transition"
+              className="flex items-center justify-between gap-4 border border-choco-beige px-5 py-4 cursor-pointer hover:border-choco-caramel transition"
             >
-              <span className="flex items-center gap-4">
+              <span className="flex items-center gap-4 min-w-0">
                 <input
                   type="checkbox"
                   checked={quantites[p.id] !== undefined}
                   onChange={() => toggleProduit(p.id)}
-                  className="accent-choco-caramel"
+                  className="accent-choco-caramel shrink-0"
                 />
-                <span>{p.nom}</span>
+                <img
+                  src={p.image}
+                  alt={p.nom}
+                  loading="lazy"
+                  className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-sm shrink-0 bg-choco-beige"
+                />
+                <span className="flex flex-col min-w-0">
+                  <span>{p.nom}</span>
+                  {p.description && (
+                    <span className="text-xs text-choco-dark/60 mt-1 line-clamp-2">
+                      {p.description}
+                    </span>
+                  )}
+                </span>
               </span>
               <input
                 type="number"
@@ -112,7 +125,7 @@ function RetraitForm() {
                 disabled={quantites[p.id] === undefined}
                 value={quantites[p.id] ?? 1}
                 onChange={(e) => setQte(p.id, e.target.value)}
-                className="w-16 border border-choco-beige px-2 py-1 text-center disabled:opacity-40"
+                className="w-16 border border-choco-beige px-2 py-1 text-center disabled:opacity-40 shrink-0"
               />
             </label>
           ))}

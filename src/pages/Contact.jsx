@@ -41,7 +41,7 @@ export default function Contact() {
           </ul>
 
           <h2 className="font-display text-2xl mb-6">Points de retrait</h2>
-          <p className="text-choco-dark/80">Boutique de la sœur — localisation à préciser.</p>
+          <p className="text-choco-dark/80">Agromood , Thies-En face Grand Hotel .</p>
         </div>
 
         <form className="flex flex-col gap-5" onSubmit={handleSubmit}>

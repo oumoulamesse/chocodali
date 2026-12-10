@@ -8,6 +8,7 @@ export const categories = [
   { slug: "macarons", label: "Macarons" },
   { slug: "pound-cakes", label: "Pound cakes" },
   { slug: "tiramisus", label: "Tiramisus" },
+  { slug: "buches", label: "Bûches de Noël" },
 ];
 
 export const products = [

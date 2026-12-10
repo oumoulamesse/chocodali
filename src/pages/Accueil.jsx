@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Seal from "../components/Seal";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
+import { saisonActive } from "../data/saison";
 
 export default function Accueil() {
   return (
@@ -41,15 +42,19 @@ export default function Accueil() {
       </section>
 
       {/* BANDEAU SAISONNIER — activable/désactivable selon la période */}
-      <section className="bg-choco-dark text-choco-beige py-4">
-        <div className="flex items-center justify-center gap-3 text-xs md:text-sm tracking-label uppercase font-medium px-6 text-center">
-          <Seal size={24} className="text-[10px] shrink-0" />
-          <span>Collection Saint-Valentin — disponible jusqu'au 14 février</span>
-          <Link to="/creations/saint-valentin" className="underline underline-offset-4 decoration-choco-wood">
-            Découvrir
-          </Link>
-        </div>
-      </section>
+     {saisonActive.actif && (
+  <section className="bg-choco-dark text-choco-beige py-4">
+    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs md:text-sm tracking-label uppercase font-medium px-6 text-center">
+      <Seal size={24} className="text-[10px] shrink-0" />
+      <span>
+        {saisonActive.annonce}
+        {saisonActive.jusquau ? ` — jusqu'au ${saisonActive.jusquau}` : ""}
+      </span>
+      <Link to={`/creations/${saisonActive.slug}`} className="underline underline-offset-4 decoration-choco-wood">Découvrir</Link>
+      <Link to="/commander" className="underline underline-offset-4 decoration-choco-wood">Commander</Link>
+    </div>
+  </section>
+)}
 
       {/* APERÇU CRÉATIONS */}
       <section className="px-6 md:px-12 py-24 md:py-32 max-w-7xl mx-auto">

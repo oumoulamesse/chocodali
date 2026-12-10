@@ -3,10 +3,13 @@ import { useParams } from "react-router-dom";
 import { categories, products } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
+import { saisonActive } from "../data/saison";
 
 export default function Creations() {
   const { categorie } = useParams();
-  const valid = categories.some((c) => c.slug === categorie);
+ const valid =
+  categories.some((c) => c.slug === categorie) ||
+  (saisonActive.actif && categorie === saisonActive.slug);
   const [active, setActive] = useState(valid ? categorie : "tous");
 
   useEffect(() => {
@@ -14,7 +17,9 @@ export default function Creations() {
   }, [categorie, valid]);
 
   const filtered =
-    active === "tous" ? products : products.filter((p) => p.categorie === active);
+  active === "tous"
+    ? products
+    : products.filter((p) => p.categorie === active || p.saison === active);
 
   return (
     <main className="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
@@ -47,17 +52,20 @@ export default function Creations() {
         ))}
       </div>
 
-      <div className="bg-choco-beige px-8 py-6 mb-16 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <p className="tracking-label uppercase text-xs text-choco-caramel mb-1">
-            Collection en cours
-          </p>
-          <p className="font-display text-2xl">Saint-Valentin</p>
-        </div>
-        <button className="text-xs tracking-label uppercase font-semibold border-b border-choco-dark pb-1">
-          Voir la collection
-        </button>
-      </div>
+      {saisonActive.actif && (
+  <div className="bg-choco-beige px-8 py-6 mb-16 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>
+      <p className="tracking-label uppercase text-xs text-choco-caramel mb-1">Collection en cours</p>
+      <p className="font-display text-2xl">{saisonActive.collection}</p>
+    </div>
+    <button
+      onClick={() => setActive(saisonActive.slug)}
+      className="text-xs tracking-label uppercase font-semibold border-b border-choco-dark pb-1"
+    >
+      Voir la collection
+    </button>
+  </div>
+)}
 
       <Reveal>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

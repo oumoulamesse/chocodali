@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 
 const galerie = [
-  "https://images.pexels.com/photos/16140003/pexels-photo-16140003.jpeg?auto=compress&cs=tinysrgb&w=600",
-  "https://images.pexels.com/photos/33393555/pexels-photo-33393555.jpeg?auto=compress&cs=tinysrgb&w=600",
-  "https://images.pexels.com/photos/31657840/pexels-photo-31657840.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "/creations/ali-1.jpeg",
+  "/creations/ali-2.jpeg",
+  "/creations/ali-4.jpeg"
 ];
 
 export default function Evenements() {

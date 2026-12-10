@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { saisonActive } from "../data/saison";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,7 +33,7 @@ export default function Header() {
         <div className="flex items-center gap-5">
           <span>Thiès, Sénégal</span>
           <span className="opacity-50">·</span>
-          <a href="tel:+221" className="hover:opacity-70 transition">+221 314 12 61</a>
+          <a href="tel:+221" className="hover:opacity-70 transition">+221 472 75 14 / 76 341 73 40</a>
         </div>
         <div className="flex items-center gap-5">
           <a href="#" className="hover:opacity-70 transition">Instagram</a>
@@ -70,8 +71,15 @@ export default function Header() {
                 <Link to="/creations/macarons" className="hover:text-choco-caramel transition">Macarons</Link>
                 <Link to="/creations/pound-cakes" className="hover:text-choco-caramel transition">Pound cakes</Link>
                 <Link to="/creations/tiramisus" className="hover:text-choco-caramel transition">Tiramisus</Link>
-                <div className="h-px bg-choco-beige my-1" />
-                <Link to="/creations/saint-valentin" className="text-choco-caramel font-medium">Collection Saint-Valentin</Link>
+                <Link to="/creations/buches" className="hover:text-choco-caramel transition">Bûches de Noël</Link>
+                {saisonActive.actif && (
+                  <>
+                    <div className="h-px bg-choco-beige my-1" />
+                    <Link to={`/creations/${saisonActive.slug}`} className="text-choco-caramel font-medium">
+                      {saisonActive.collection}
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </div>

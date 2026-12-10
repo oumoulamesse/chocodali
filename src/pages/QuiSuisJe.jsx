@@ -1,9 +1,11 @@
 import Reveal from "../components/Reveal";
 
 const labPhotos = [
-  "https://images.pexels.com/photos/3983674/pexels-photo-3983674.jpeg?auto=compress&cs=tinysrgb&w=600",
-  "https://images.pexels.com/photos/3983570/pexels-photo-3983570.jpeg?auto=compress&cs=tinysrgb&w=600",
-  "https://images.pexels.com/photos/6984161/pexels-photo-6984161.jpeg?auto=compress&cs=tinysrgb&w=600",
+  
+  "/creations/ali-1.jpeg",
+  "/creations/ali-3.jpeg",
+  "/creations/ali-4.jpeg",
+  
 ];
 
 function Chapitre({ titre, children }) {
@@ -34,7 +36,7 @@ export default function QuiSuisJe() {
       <Reveal>
         <section className="px-6 md:px-12 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 items-center mb-24">
           <img
-            src="https://images.pexels.com/photos/5964621/pexels-photo-5964621.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            src="/creations/ali-3.jpeg"
             alt="Cheffe Ali"
             className="w-full aspect-3/4 object-cover"
           />
