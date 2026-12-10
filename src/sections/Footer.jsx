@@ -31,7 +31,16 @@ export default function Footer() {
           <p className="tracking-label uppercase text-xs mb-4 text-choco-wood">Suivez-nous</p>
           <ul className="flex flex-col gap-3 text-sm">
             <li><a href="#" className="hover:opacity-70 transition">Instagram</a></li>
-            <li><a href="#" className="hover:opacity-70 transition">WhatsApp</a></li>
+            <li>
+  <a
+    href="https://wa.me/2214727514"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hover:opacity-70 transition"
+  >
+    WhatsApp
+  </a>
+</li>
           </ul>
         </div>
       </div>
